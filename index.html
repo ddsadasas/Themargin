@@ -225,7 +225,7 @@ const CATS={biz:{n:'Margin Letter',k:'경영'},inv:{n:'Margin Invest',k:'투자'
 
 /* ---------- 글 데이터 ---------- */
 const P0=[
-{c:'biz',src:'research',d:'2026.12.22',m:8,kw:'NO REGRETS',t:'최저가보다 \'실패 없는 선택\': 유로모니터가 본 2027 소비 키워드',s:'고객은 싼 것보다 \'다시 사도 똑같은 것\'을 찾고 있습니다',tags:['소비트렌드','브랜드신뢰','AI쇼핑','2027'],
+{c:'biz',src:'research',sl:'리서치: 유로모니터',d:'2026.12.22',m:8,kw:'NO REGRETS',t:'최저가보다 \'실패 없는 선택\': 유로모니터가 본 2027 소비 키워드',s:'고객은 싼 것보다 \'다시 사도 똑같은 것\'을 찾고 있습니다',tags:['소비트렌드','브랜드신뢰','AI쇼핑','2027'],
 tl:['<b>신뢰가 가격을 이깁니다:</b> 글로벌 소비자의 54%는 신뢰하는 기업·브랜드 제품만 산다고 답했습니다.','<b>한 번의 실망이 이탈로:</b> 믿고 사던 제품도 한 번 기대에 못 미치면 바로 장바구니에서 빠집니다.','<b>AI는 쓰지만 아직 믿진 않습니다:</b> 구매 결정에서 생성형 AI를 매우 신뢰한다는 한국 소비자는 14%로, 글로벌(19%)보다 낮습니다.'],
 who:['내년 상품 기획과 리뉴얼을 앞둔 MD','브랜드 신뢰를 숫자로 설명해야 하는 마케터','2027년 사업계획을 짜는 사장님'],
 dic:[['유로모니터','영국 런던에 본사를 둔 글로벌 시장조사 기관으로, 매년 「글로벌 소비자 트렌드」를 발표합니다.'],['슈링크플레이션','가격은 그대로 두고 용량이나 품질을 줄이는 방식의 사실상 가격 인상입니다.'],['웰니스','건강·수면·멘탈 케어 등 몸과 마음의 균형을 위한 제품·서비스 시장입니다.']],
@@ -259,7 +259,7 @@ body:`<h3>'실패 없는 소비'가 1번 키워드가 된 이유</h3>
 <h4>참고 자료</h4>
 <ul class="refs"><li><a href="https://www.euromonitor.com/newsroom/press-releases/november-2026/kr-global-consumer-trends-2027">유로모니터, 2027 글로벌 소비자 트렌드 보도자료 (2026.11.4)</a></li></ul>`},
 
-{c:'biz',src:'research',d:'2026.12.21',m:9,kw:'WARM WINTER',t:'\'따뜻한 겨울\'이 바꾼 연말 장사: 날씨를 MD 변수로 다루는 법',s:'패딩은 주춤, 경량 외투는 3배. 날씨에 휘둘리지 않는 재고 운영',tags:['날씨마케팅','재고관리','패션','MD'],
+{c:'biz',src:'research',sl:'리서치: 파이낸셜뉴스·VF 외',d:'2026.12.21',m:9,kw:'WARM WINTER',t:'\'따뜻한 겨울\'이 바꾼 연말 장사: 날씨를 MD 변수로 다루는 법',s:'패딩은 주춤, 경량 외투는 3배. 날씨에 휘둘리지 않는 재고 운영',tags:['날씨마케팅','재고관리','패션','MD'],
 tl:['<b>12월인데 25도:</b> 제주 성산의 낮 최고기온이 25.4도로 12월 관측 사상 최고를 기록했습니다.','<b>무거운 겨울옷은 주춤, 가벼운 옷은 급증:</b> 한 대형마트의 웜웨어 매출은 2% 줄었지만, 에잇세컨즈 경량 패딩은 3배 넘게 팔렸습니다.','<b>날씨는 반대로도 작동합니다:</b> 작년 겨울 미국에서는 겨울 성수기 아웃도어 판매가 살아나며 패딩을 만드는 국내 OEM 기업 실적과 주가가 크게 올랐습니다.'],
 who:['겨울 시즌 재고를 운영하는 패션·잡화 MD','날씨에 매출이 출렁이는 매장 사장님','기상 데이터를 마케팅에 쓰고 싶은 마케터'],
 dic:[['웜웨어','내복·발열 내의처럼 몸을 따뜻하게 하는 기능성 의류입니다.'],['OEM','주문자 상표 부착 생산. 다른 브랜드의 제품을 대신 만들어 납품하는 방식입니다.'],['오픈 투 바이(OTB)','시즌 중 추가 발주를 위해 남겨 두는 구매 예산입니다.'],['소비자심리지수(CCSI)','100보다 크면 소비 심리가 장기 평균보다 낙관적이라는 뜻입니다.']],
@@ -722,7 +722,7 @@ function renderList(){
  $('#tg').innerHTML=allTags().map(([t,n])=>`<button class="tag${st.tag===t?' on':''}" data-tag="${esc(t)}">#${esc(t)} (${n})</button>`).join('');
  const q=st.q.trim().toLowerCase();
  const L=P.filter(p=>(st.cat==='all'||p.c===st.cat)&&(!st.tag||p.tags.includes(st.tag))&&(!q||(p.t+p.s+p.tags.join(' ')+strip(p.tl.join(' '))).toLowerCase().includes(q)));
- $('#gr').innerHTML=L.length?L.map(p=>`<a class="card" href="#p-${p.id}">${cover(p)}<div class="b"><span class="cat">${CATS[p.c].n}${p.src?` · <span class="srcl">${SRC[p.src].split(': ')[1]}</span>`:''}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><span class="meta">${p.d} · ${p.m}분 읽기</span></div></a>`).join(''):`<div class="empty" style="grid-column:1/-1">찾는 뉴스레터가 없어요. 다른 키워드로 검색해 보세요.</div>`;
+ $('#gr').innerHTML=L.length?L.map(p=>`<a class="card" href="#p-${p.id}">${cover(p)}<div class="b"><span class="cat">${CATS[p.c].n}${p.src?` · <span class="srcl">${(p.sl||SRC[p.src]).split(': ')[1]}</span>`:''}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><span class="meta">${p.d} · ${p.m}분 읽기</span></div></a>`).join(''):`<div class="empty" style="grid-column:1/-1">찾는 뉴스레터가 없어요. 다른 키워드로 검색해 보세요.</div>`;
 }
 
 /* ---------- 글 ---------- */
@@ -741,7 +741,7 @@ function post(id){
   <div class="pby"><div class="who"><span class="av"><svg width="22" height="22" viewBox="0 0 18 18"><path d="M2 14 L7 7 L11 11 L16 3" stroke="#e11d2a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b class="lat">더마진 The Margin</b><span>숫자 뒤의 맥락까지</span></div></div><button class="btn pri" data-sub>구독하기</button></div>
   <a class="pcat" href="#home" data-catlink="${p.c}">${CATS[p.c].n}</a>
   <h1>${esc(p.t)}</h1><h2 class="sub">${esc(p.s)}</h2>
-  <div class="pmeta"><span>${p.d}</span><span>·</span><span>${p.m}분 읽기</span><span>·</span><span>#${p.id}</span>${p.src?`<span class="srcl">${SRC[p.src]}</span>`:''}</div>
+  <div class="pmeta"><span>${p.d}</span><span>·</span><span>${p.m}분 읽기</span><span>·</span><span>#${p.id}</span>${p.src?`<span class="srcl">${p.sl||SRC[p.src]}</span>`:''}</div>
   <div class="body">
    <div class="quote">매주 놓치면 아쉬운 경영·투자 인사이트, 지금 구독하고 매일 아침 받아보세요.</div>
    ${cover(p)}
